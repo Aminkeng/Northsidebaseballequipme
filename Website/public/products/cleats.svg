@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480">
+  <defs>
+    <linearGradient id="shoe" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fdfcf8"/>
+      <stop offset="1" stop-color="#c7d3c8"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" rx="32" fill="#eee9dc"/>
+  <path d="M107 293c43-6 69-30 95-76l37-67c10-18 35-20 48-5l61 71c22 26 55 42 91 47l71 10c26 4 46 27 46 53v25H127c-38 0-56-50-20-58Z" fill="url(#shoe)" stroke="#394a40" stroke-width="9" stroke-linejoin="round"/>
+  <path d="m246 194 59 30m-78-7 58 29m-76-5 53 29m46-105 50 69m-121 71h193" fill="none" stroke="#bb4436" stroke-width="10" stroke-linecap="round"/>
+  <path d="M158 351v34m72-34v34m78-34v34m79-34v34m78-34v34" stroke="#34453b" stroke-width="10" stroke-linecap="round"/>
+</svg>
