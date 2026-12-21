@@ -18,7 +18,7 @@ If `MONGODB_URI` is not set, the API starts in read-only mode: the catalog still
 
 ## Deploy to Vercel
 
-Set the Vercel project root directory to `Website` if the repository root contains this folder. Vercel builds the frontend with `npm run build` into `dist`; `api/[...path].js` handles production `/api/*` requests.
+Set the Vercel project root directory to `Website` if the repository root contains this folder. Vercel builds the frontend with `npm run build` into `dist`; `vercel.json` rewrites production `/api/*` requests to the shared Node.js function in `api/index.js`.
 
 Add these server-side environment variables in Vercel and redeploy:
 

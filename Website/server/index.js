@@ -62,30 +62,33 @@ async function initializeDatabaseOnce() {
   await database.collection("products").createIndex({ id: 1 }, { unique: true });
   await database.collection("auth_sessions").deleteMany({ expiresAt: { $lte: new Date() } });
 
-  for (const product of catalog) {
-    await database.collection("products").updateOne(
-      { id: product.id },
-      {
-        $set: {
-          id: product.id,
-          cat: product.cat,
-          brand: product.brand,
-          name: product.name,
-          detail: product.detail,
-          badge: product.badge,
-          price: product.price,
-          oldPrice: product.oldPrice ?? null,
-          rating: product.rating,
-          hue: product.hue,
-          image: product.image,
-          imageAlt: product.imageAlt,
-          inStock: product.inStock !== false,
-          url: product.url ?? null,
+  await database.collection("products").bulkWrite(
+    catalog.map((product) => ({
+      updateOne: {
+        filter: { id: product.id },
+        update: {
+          $set: {
+            id: product.id,
+            cat: product.cat,
+            brand: product.brand,
+            name: product.name,
+            detail: product.detail,
+            badge: product.badge,
+            price: product.price,
+            oldPrice: product.oldPrice ?? null,
+            rating: product.rating,
+            hue: product.hue,
+            image: product.image,
+            imageAlt: product.imageAlt,
+            inStock: product.inStock !== false,
+            url: product.url ?? null,
+          },
         },
+        upsert: true,
       },
-      { upsert: true },
-    );
-  }
+    })),
+    { ordered: false },
+  );
   await database.collection("products").deleteMany({
     id: { $nin: catalog.map((product) => product.id) },
   });

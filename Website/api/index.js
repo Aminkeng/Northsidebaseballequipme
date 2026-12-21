@@ -8,6 +8,12 @@ export const config = {
 
 export default async function handler(request, response) {
   try {
+    const url = new URL(request.url, "http://localhost");
+    const routePath = request.query?.path ?? url.searchParams.get("path");
+    if (typeof routePath === "string" && routePath) {
+      request.url = `/api/${routePath}`;
+    }
+
     await initializeDatabase();
     await handleRequest(request, response);
   } catch (error) {

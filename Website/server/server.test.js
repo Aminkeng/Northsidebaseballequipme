@@ -13,11 +13,11 @@ import {
   validateSignup,
 } from "./validation.js";
 
-test("Vercel API catch-all serves the health endpoint", async () => {
+test("Vercel API rewrite serves the health endpoint", async () => {
   const previousMongoUri = process.env.MONGODB_URI;
   process.env.MONGODB_URI = "";
   try {
-    const { default: handler } = await import("../api/[...path].js");
+    const { default: handler } = await import("../api/index.js");
     const response = {
       writeHead(status, headers) {
         this.statusCode = status;
@@ -28,7 +28,12 @@ test("Vercel API catch-all serves the health endpoint", async () => {
       },
     };
 
-    await handler({ method: "GET", url: "/api/health", headers: {} }, response);
+    await handler({
+      method: "GET",
+      url: "/api/index?path=health",
+      query: { path: "health" },
+      headers: {},
+    }, response);
     assert.equal(response.statusCode, 200);
     assert.deepEqual(JSON.parse(response.body), { status: "read-only", database: false });
   } finally {
