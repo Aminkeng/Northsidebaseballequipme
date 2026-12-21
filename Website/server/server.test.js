@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import process from "node:process";
 import { createSessionToken, hashPassword, hashSessionToken, verifyPassword } from "./auth.js";
 import {
   HttpError,
@@ -11,6 +12,33 @@ import {
   validateShipmentUpdate,
   validateSignup,
 } from "./validation.js";
+
+test("Vercel API catch-all serves the health endpoint", async () => {
+  const previousMongoUri = process.env.MONGODB_URI;
+  process.env.MONGODB_URI = "";
+  try {
+    const { default: handler } = await import("../api/[...path].js");
+    const response = {
+      writeHead(status, headers) {
+        this.statusCode = status;
+        this.headers = headers;
+      },
+      end(body) {
+        this.body = body;
+      },
+    };
+
+    await handler({ method: "GET", url: "/api/health", headers: {} }, response);
+    assert.equal(response.statusCode, 200);
+    assert.deepEqual(JSON.parse(response.body), { status: "read-only", database: false });
+  } finally {
+    if (previousMongoUri === undefined) {
+      delete process.env.MONGODB_URI;
+    } else {
+      process.env.MONGODB_URI = previousMongoUri;
+    }
+  }
+});
 
 test("passwords are stored as salted hashes and session tokens are hashed", async () => {
   const password = "a-very-long-password";

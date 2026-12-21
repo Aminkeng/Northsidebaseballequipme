@@ -31,6 +31,7 @@ if (existsSync(envFile)) process.loadEnvFile(envFile);
 const port = Number(process.env.API_PORT || 3001);
 const SESSION_TTL_SECONDS = 30 * 24 * 60 * 60;
 let database;
+let databaseInitialization;
 
 function requireDatabase() {
   if (!database) {
@@ -41,7 +42,7 @@ function requireDatabase() {
   }
 }
 
-async function initializeDatabase() {
+async function initializeDatabaseOnce() {
   if (!process.env.MONGODB_URI) {
     console.warn("MongoDB is not configured. Starting the read-only catalog API; account and submission features require MongoDB.");
     return;
@@ -88,6 +89,16 @@ async function initializeDatabase() {
   await database.collection("products").deleteMany({
     id: { $nin: catalog.map((product) => product.id) },
   });
+}
+
+export function initializeDatabase() {
+  if (!databaseInitialization) {
+    databaseInitialization = initializeDatabaseOnce().catch((error) => {
+      databaseInitialization = undefined;
+      throw error;
+    });
+  }
+  return databaseInitialization;
 }
 
 function sessionCookie(token, maxAge = SESSION_TTL_SECONDS) {
@@ -199,7 +210,7 @@ async function readJson(request) {
   }
 }
 
-async function handleRequest(request, response) {
+export async function handleRequest(request, response) {
   try {
     const url = new URL(request.url, "http://localhost");
     if (request.method === "GET" && url.pathname === "/api/health") {

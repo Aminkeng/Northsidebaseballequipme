@@ -16,6 +16,20 @@ The API also has a `npm run server` script if you want to run it separately. Vit
 
 If `MONGODB_URI` is not set, the API starts in read-only mode: the catalog still loads, and `/api/health` reports `"read-only"`. Account creation, password recovery, manual payment requests, contact submissions, and order history require MongoDB. Password recovery requires `SMTP_USER` and `SMTP_PASSWORD`; in production it also requires `PUBLIC_APP_URL` to be set to the public HTTPS origin so reset links point to the live website. Payment requests require SMTP settings so the admin can be notified; they are sent to `ADMIN_EMAIL`, which defaults to `northsidebaseballequipment@gmail.com`. Contact form messages continue to use `CONTACT_EMAIL` (or `SMTP_USER` if it is unset). If MongoDB is unreachable, startup reports a connection error rather than silently disabling persistence.
 
+## Deploy to Vercel
+
+Set the Vercel project root directory to `Website` if the repository root contains this folder. Vercel builds the frontend with `npm run build` into `dist`; `api/[...path].js` handles production `/api/*` requests.
+
+Add these server-side environment variables in Vercel and redeploy:
+
+- `MONGODB_URI` — MongoDB Atlas connection string.
+- `MONGODB_DATABASE` — database name; defaults to `baseball_collections`.
+- `SHIPMENT_ADMIN_TOKEN` — random secret of at least 32 characters for shipment administration.
+- `PUBLIC_APP_URL` — the deployed HTTPS website URL, required for password-reset links.
+- `SMTP_USER` and `SMTP_PASSWORD` — optional Gmail address and Gmail App Password for contact, account recovery, and order emails.
+
+Optional mail settings are `SMTP_HOST` (`smtp.gmail.com` by default), `SMTP_PORT` (`465`), `SMTP_SECURE` (`true`), `ADMIN_EMAIL`, and `CONTACT_EMAIL`. Keep credentials server-side: do not prefix secrets with `VITE_` or commit them in `.env` files.
+
 ## API
 
 - `GET /api/health` — verifies the API and MongoDB connection.
