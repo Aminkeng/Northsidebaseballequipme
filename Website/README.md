@@ -19,10 +19,11 @@ If `MONGODB_URI` is not set, the API starts in read-only mode: the catalog still
 ## Deploy to Vercel
 
 Set the Vercel project root directory to `Website` if the repository root contains this folder. Vercel builds the frontend with `npm run build` into `dist`; `vercel.json` rewrites production `/api/*` requests to the shared Node.js function in `api/index.js`.
+The frontend calls the API using same-origin `/api/...` URLs; it does not use a production `localhost` URL. The `localhost:3001` proxy in `vite.config.js` is only for local development and Vite preview.
 
 Add these server-side environment variables in Vercel and redeploy:
 
-- `MONGODB_URI` — MongoDB Atlas connection string.
+- `MONGODB_URI` — MongoDB Atlas connection string. The Atlas integration variable `BASEBALL_COLLECTIONS_MONGODB_URI` is also supported; `MONGODB_URI` takes precedence when both are set.
 - `MONGODB_DATABASE` — database name; defaults to `baseball_collections`.
 - `SHIPMENT_ADMIN_TOKEN` — random secret of at least 32 characters for shipment administration.
 - `PUBLIC_APP_URL` — the deployed HTTPS website URL, required for password-reset links.

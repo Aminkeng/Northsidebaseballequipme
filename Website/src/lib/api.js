@@ -18,7 +18,9 @@ async function request(path, options) {
   } catch {
     if (!response.ok) {
       throw new Error(
-        `The API is unavailable (HTTP ${response.status}). Start the frontend and API with "npm run dev".`,
+        import.meta.env.DEV
+          ? `The API is unavailable (HTTP ${response.status}). Start the frontend and API with "npm run dev".`
+          : `The API is unavailable (HTTP ${response.status}). Check that the Vercel deployment includes the API function and review its runtime logs.`,
       );
     }
     throw new Error("The server returned an invalid response.");

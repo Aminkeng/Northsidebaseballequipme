@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import process from "node:process";
 import { createSessionToken, hashPassword, hashSessionToken, verifyPassword } from "./auth.js";
+import { getMongoDBUri } from "./mongodb.js";
 import {
   HttpError,
   validateContact,
@@ -13,9 +14,35 @@ import {
   validateSignup,
 } from "./validation.js";
 
+test("MongoDB connection accepts the Atlas integration environment variable", () => {
+  const previousMongoUri = process.env.MONGODB_URI;
+  const previousAtlasMongoUri = process.env.BASEBALL_COLLECTIONS_MONGODB_URI;
+  try {
+    process.env.MONGODB_URI = "";
+    process.env.BASEBALL_COLLECTIONS_MONGODB_URI = "mongodb://atlas-integration.test";
+    assert.equal(getMongoDBUri(), "mongodb://atlas-integration.test");
+
+    process.env.MONGODB_URI = "mongodb://primary.test";
+    assert.equal(getMongoDBUri(), "mongodb://primary.test");
+  } finally {
+    if (previousMongoUri === undefined) {
+      delete process.env.MONGODB_URI;
+    } else {
+      process.env.MONGODB_URI = previousMongoUri;
+    }
+    if (previousAtlasMongoUri === undefined) {
+      delete process.env.BASEBALL_COLLECTIONS_MONGODB_URI;
+    } else {
+      process.env.BASEBALL_COLLECTIONS_MONGODB_URI = previousAtlasMongoUri;
+    }
+  }
+});
+
 test("Vercel API rewrite serves the health endpoint", async () => {
   const previousMongoUri = process.env.MONGODB_URI;
+  const previousAtlasMongoUri = process.env.BASEBALL_COLLECTIONS_MONGODB_URI;
   process.env.MONGODB_URI = "";
+  delete process.env.BASEBALL_COLLECTIONS_MONGODB_URI;
   try {
     const { default: handler } = await import("../api/index.js");
     const response = {
@@ -41,6 +68,11 @@ test("Vercel API rewrite serves the health endpoint", async () => {
       delete process.env.MONGODB_URI;
     } else {
       process.env.MONGODB_URI = previousMongoUri;
+    }
+    if (previousAtlasMongoUri === undefined) {
+      delete process.env.BASEBALL_COLLECTIONS_MONGODB_URI;
+    } else {
+      process.env.BASEBALL_COLLECTIONS_MONGODB_URI = previousAtlasMongoUri;
     }
   }
 });

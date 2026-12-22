@@ -3,11 +3,15 @@ import process from "node:process";
 
 let client;
 
+export function getMongoDBUri() {
+  return process.env.MONGODB_URI || process.env.BASEBALL_COLLECTIONS_MONGODB_URI;
+}
+
 export async function connectToMongoDB() {
   if (client) return client;
-  const uri = process.env.MONGODB_URI;
+  const uri = getMongoDBUri();
   if (!uri) {
-    throw new Error("Set MONGODB_URI to connect to MongoDB.");
+    throw new Error("Set MONGODB_URI or BASEBALL_COLLECTIONS_MONGODB_URI to connect to MongoDB.");
   }
 
   const connection = new MongoClient(uri);

@@ -13,7 +13,7 @@ import {
   sendPaymentConfirmationEmail,
   sendShipmentUpdateEmail,
 } from "./mail.js";
-import { connectToMongoDB, disconnectFromMongoDB } from "./mongodb.js";
+import { connectToMongoDB, disconnectFromMongoDB, getMongoDBUri } from "./mongodb.js";
 import {
   HttpError,
   validateContact,
@@ -43,7 +43,7 @@ function requireDatabase() {
 }
 
 async function initializeDatabaseOnce() {
-  if (!process.env.MONGODB_URI) {
+  if (!getMongoDBUri()) {
     console.warn("MongoDB is not configured. Starting the read-only catalog API; account and submission features require MongoDB.");
     return;
   }

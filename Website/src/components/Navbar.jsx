@@ -65,7 +65,7 @@ export default function Navbar({ currency, onCurrencyChange, cartCount, theme, o
               </Link>
             );
           })}
-          <Link to="/#products" className="btn small">
+          <Link to="/#products" className="btn small" onClick={() => setOpen(false)}>
             Shop gear
           </Link>
         </nav>
