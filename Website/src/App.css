@@ -116,6 +116,13 @@
   text-decoration: none;
 }
 
+.nav .logo img {
+  display: block;
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+
 .logo span {
   color: #ff0000;
 }
@@ -2505,25 +2512,29 @@
 @media (max-width: 640px) {
   .nav-in {
     gap: 8px;
-    flex-wrap: wrap;
   }
 
-  .logo {
-    flex: 0 0 100%;
+  .nav .logo {
+    flex: 0 0 auto;
     min-width: 0;
-    overflow-wrap: anywhere;
-    white-space: normal;
-    font-size: 0.9rem;
-    letter-spacing: 0.11em;
+  }
+
+  .nav .logo img {
+    width: 48px;
+    height: 48px;
   }
 
   .nav-tools {
-    flex: 0 0 auto;
     margin-left: auto;
   }
 }
 
 @media (max-width: 460px) {
+  .nav .logo img {
+    width: 44px;
+    height: 44px;
+  }
+
   .nav-tools {
     gap: 4px;
   }
@@ -2542,9 +2553,9 @@
 }
 
 @media (max-width: 360px) {
-  .logo {
-    font-size: 0.8rem;
-    letter-spacing: 0.07em;
+  .nav .logo img {
+    width: 36px;
+    height: 36px;
   }
 }
 

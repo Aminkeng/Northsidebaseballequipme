@@ -1,5 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
+import logo from "../assets/logo.png";
 
 const links = [
   ["Home", "/"],
@@ -43,7 +44,7 @@ export default function Navbar({ currency, onCurrencyChange, cartCount, theme, o
     <header className="nav">
       <div className="wrap nav-in">
         <Link to="/" className="logo">
-          ⚾Northside<span>baseball</span>equipme
+          <img src={logo} alt="Northside Baseball Equipment" />
         </Link>
 
         <nav className={open ? "links open" : "links"}>
