@@ -103,8 +103,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 20px 0;
-  gap: 20px;
+  padding: 12px 0;
+  gap: 16px;
 }
 
 .logo {
@@ -118,8 +118,8 @@
 
 .nav .logo img {
   display: block;
-  width: 56px;
-  height: 56px;
+  width: 200px;
+  height: 100px;
   object-fit: contain;
 }
 
@@ -2479,7 +2479,7 @@
   .nav-in {
     position: relative;
     gap: 12px;
-    padding: 14px 0;
+    padding: 10px 0;
   }
 
   .links {
@@ -2512,27 +2512,29 @@
 @media (max-width: 640px) {
   .nav-in {
     gap: 8px;
+    flex-wrap: wrap;
+    padding: 8px 0;
   }
 
   .nav .logo {
-    flex: 0 0 auto;
+    flex: 0 0 100%;
     min-width: 0;
   }
 
   .nav .logo img {
-    width: 48px;
-    height: 48px;
+    width: min(180px, 65vw);
+    height: auto;
   }
 
   .nav-tools {
+    flex: 0 0 auto;
     margin-left: auto;
   }
 }
 
 @media (max-width: 460px) {
   .nav .logo img {
-    width: 44px;
-    height: 44px;
+    width: min(164px, 65vw);
   }
 
   .nav-tools {
@@ -2554,8 +2556,7 @@
 
 @media (max-width: 360px) {
   .nav .logo img {
-    width: 36px;
-    height: 36px;
+    width: min(148px, 65vw);
   }
 }
 
